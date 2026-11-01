@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Objectifs 2026/27</title>
+<meta name="description" content="Coche tes habitudes et suis tes stats.">
+<meta name="theme-color" content="#071a24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Objectifs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* Layout : une colonne façon app mobile, panneaux de verre posés sur un fond d'aurore lente, barre d'onglets flottante. */
+:root {
+  color-scheme: dark;
+  --night: #071a24;
+  --tide: #0f7f8c;
+  --coral: #f2694b;
+  --amber: #e9a23b;
+  --ok: #5fe3b0;
+  --ko: #ff8a78;
+  --ink: #f3f8f7;
+  --ink-2: rgba(243, 248, 247, .74);
+  --ink-3: rgba(243, 248, 247, .56);
+  --glass: rgba(255, 255, 255, .09);
+  --glass-strong: rgba(255, 255, 255, .16);
+  --edge: rgba(255, 255, 255, .22);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --spring: cubic-bezier(.3, 1.4, .5, 1);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+html { background: var(--night); }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 15px/1.45 var(--font-body); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+
+.aurora { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 50%; filter: blur(60px); animation: drift 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { width: 70vmax; height: 70vmax; left: -25vmax; top: -22vmax; background: var(--tide); opacity: .85; }
+.aurora i:nth-child(2) { width: 52vmax; height: 52vmax; right: -20vmax; top: 18vh; background: var(--coral); opacity: .62; animation-duration: 33s; animation-delay: -9s; }
+.aurora i:nth-child(3) { width: 46vmax; height: 46vmax; left: 4vmax; bottom: -24vmax; background: var(--amber); opacity: .46; animation-duration: 39s; animation-delay: -17s; }
+@keyframes drift { to { transform: translate(9vmax, 7vmax) scale(1.14); } }
+
+.app { position: relative; z-index: 1; width: 100%; max-width: 600px; margin: 0 auto; padding-block: calc(22px + env(safe-area-inset-top, 0px)) calc(116px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 14px; }
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+header > div { min-width: 0; }
+h1 { margin: 0; font: 700 clamp(26px, 7vw, 32px)/1.08 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+#sync { margin-top: 3px; color: var(--ink-2); font-size: 13px; }
+main { display: grid; gap: 14px; min-width: 0; }
+
+.glass { position: relative; border-radius: 26px; background: linear-gradient(155deg, var(--glass-strong), var(--glass) 46%); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(26px) saturate(175%); backdrop-filter: blur(26px) saturate(175%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 0 rgba(255, 255, 255, .07), 0 16px 38px rgba(2, 14, 20, .3); }
+.panel { padding: 18px; min-width: 0; }
+.panel > h2 { margin: 0 0 12px; }
+h2 { font: 700 18px/1.2 var(--font-display); letter-spacing: -.01em; }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; font-size: 19px; transition: transform .25s var(--spring); }
+.icon-btn:active { transform: scale(.9); }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+
+.period { display: flex; align-items: center; gap: 12px; }
+.period-title { flex: 1; min-width: 0; text-align: center; }
+.period-title h2 { margin: 0; font-size: 21px; }
+.summary { display: flex; align-items: center; gap: 16px; }
+.ring { flex: none; width: 88px; height: 88px; position: relative; }
+.ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .track { stroke: rgba(255, 255, 255, .16); }
+.ring .value { stroke: var(--ok); stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 21px var(--font-display); font-variant-numeric: tabular-nums; }
+.summary p { margin: 0; min-width: 0; }
+
+.habits { list-style: none; margin: 0; padding: 6px 8px; }
+.habit { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 18px; }
+.habit + .habit { box-shadow: 0 -1px 0 rgba(255, 255, 255, .1); }
+.habit .name { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.choice { flex: none; display: flex; gap: 8px; }
+.mark { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--edge); background: rgba(255, 255, 255, .07); color: var(--ink-3); font-size: 18px; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); transition: background .2s, color .2s, transform .3s var(--spring); }
+.mark:active { transform: scale(.86); }
+.mark.yes[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #05281d; }
+.mark.no[aria-pressed="true"] { background: var(--ko); border-color: var(--ko); color: #3a0d05; }
+.pop { animation: pop .42s var(--spring); }
+@keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+label[for] { display: block; margin-bottom: 8px; font: 700 15px var(--font-display); }
+textarea, input { display: block; width: 100%; padding: 11px 13px; border-radius: 16px; border: 1px solid var(--edge); background: rgba(3, 20, 28, .28); color: var(--ink); font: 400 16px/1.4 var(--font-body); }
+textarea { min-height: 66px; resize: vertical; }
+textarea::placeholder, input::placeholder { color: var(--ink-3); }
+input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.setup { display: grid; gap: 12px; }
+.setup h2, .setup p, .setup label { margin: 0; }
+.primary { min-height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--ok); color: #05281d; font-weight: 600; }
+.primary:disabled { opacity: .55; cursor: default; }
+.form-error { color: var(--ko); font-weight: 500; }
+.ghost { padding: 0; border: 0; background: none; color: var(--ink-2); text-decoration: underline; font-size: 13px; }
+
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.hero-num { font: 700 64px/.95 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.tile { min-width: 0; padding: 11px; border-radius: 16px; background: rgba(255, 255, 255, .08); }
+.tile b { display: block; font: 700 22px var(--font-display); font-variant-numeric: tabular-nums; }
+.tile span { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.25; }
+
+.heat { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; }
+.heat.months { grid-template-columns: repeat(12, 1fr); }
+.cell { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); color: var(--ink); font-size: 10px; }
+.cell[data-level="1"] { background: rgba(95, 227, 176, .24); }
+.cell[data-level="2"] { background: rgba(95, 227, 176, .46); }
+.cell[data-level="3"] { background: rgba(95, 227, 176, .7); }
+.cell[data-level="4"] { background: var(--ok); }
+.cell[data-level="3"], .cell[data-level="4"] { color: #05281d; }
+.cell.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+.heat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 14px 0 7px; }
+.heat-head:first-of-type { margin-top: 0; }
+.scale { display: flex; align-items: center; gap: 3px; color: var(--ink-2); font-size: 12px; }
+.scale .cell { width: 12px; flex: none; border-radius: 3px; }
+
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+.bars li { min-width: 0; }
+.bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 5px; }
+.bar-label span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.bar-label b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .13); overflow: hidden; }
+.bar i { display: block; height: 100%; min-width: 4px; border-radius: 4px; background: var(--ok); }
+.bar i.empty { display: none; }
+
+.stack { display: grid; gap: 16px; }
+.goal h3, .project h3 { margin: 0; font: 600 15px/1.3 var(--font-body); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.chip { padding: 2px 9px; border-radius: 99px; background: rgba(255, 255, 255, .1); color: var(--ink-2); font-size: 12px; }
+.project { display: grid; gap: 3px; }
+.project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.status { flex: none; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, .13); }
+.status.go { background: var(--ok); color: #05281d; }
+.status.wait { background: var(--amber); color: #2e1b00; }
+a { color: var(--ink); }
+
+nav.glass { position: fixed; z-index: 5; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(calc(100% - 32px), 440px); transform: translateX(-50%); padding: 5px; border-radius: 99px; display: grid; grid-template-columns: repeat(4, 1fr); }
+nav::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 99px; background: rgba(255, 255, 255, .22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s var(--spring); }
+nav button { position: relative; min-height: 46px; padding: 0 2px; border: 0; border-radius: 99px; background: none; color: var(--ink-2); font-size: 13.5px; font-weight: 600; }
+nav button[aria-current="page"] { color: var(--ink); }
+
+#toast { position: fixed; z-index: 6; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 32px), 440px); transform: translateX(-50%); padding: 12px 16px; border-radius: 18px; background: rgba(60, 15, 8, .86); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app">
+  <header>
+    <div>
+      <h1>Objectifs 2026/27</h1>
+      <div id="sync" role="status">Lecture de ton Sheet…</div>
+    </div>
+    <button id="refresh" class="icon-btn glass" type="button" aria-label="Relire le Sheet" title="Relire le Sheet" disabled>↻</button>
+  </header>
+  <main id="main">
+    <section class="glass panel">
+      <h2>Tes habitudes arrivent</h2>
+      <p class="muted" style="margin:0">L'app récupère ta semaine en cours, ton mois et ton bilan depuis Google Sheets.</p>
+    </section>
+  </main>
+</div>
+<nav id="tabs" class="glass" aria-label="Sections">
+  <button type="button" data-tab="semaine">Semaine</button>
+  <button type="button" data-tab="mois">Mois</button>
+  <button type="button" data-tab="stats">Stats</button>
+  <button type="button" data-tab="objectifs">Objectifs</button>
+</nav>
+<div id="toast" class="glass" role="alert" hidden></div>
+
+<script>
+(() => {
+  const CONN_KEY = "objectifs.connexion", DATA_KEY = "objectifs.donnees", OUTBOX_KEY = "objectifs.attente";
+  const RAW_NAME = { "Suivi hebdo": "hebdo", "Suivi mensuel": "mensuel" };
+  const YES = "✓", NO = "✗";
+  const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const TABS = ["semaine", "mois", "stats", "objectifs"];
+
+  const $ = (id) => document.getElementById(id);
+  const main = $("main");
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const pct = (r) => r == null ? "—" : Math.round(r * 100) + " %";
+  const fmtDay = (d) => d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
+
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+
+  let conn = store.get(CONN_KEY);
+  let raw = store.get(DATA_KEY);
+  let outbox = store.get(OUTBOX_KEY) || {};
+  let data = null;
+  let tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "semaine";
+  let weekIdx = 0, monthIdx = 0, picked = false;
+  let loading = false, flushing = false, flushTimer, lastRead = 0;
+
+  /* ---------- Lecture du Sheet ---------- */
+
+  function parseDate(s) {
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(String(s || "").trim());
+    if (!m) return null;
+    return new Date(m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2] - 1, +m[1]);
+  }
+
+  function parseTracker(values, sheet, firstHeader) {
+    const header = values[0] || [];
+    const scoreCol = header.indexOf("Score");
+    const noteCol = header.indexOf("Notes");
+    const first = firstHeader ? header.indexOf(firstHeader) + 1 : 1;
+    if (scoreCol < 0 || first < 1) throw { code: "structure", sheet };
+    const habits = [];
+    for (let c = first; c < scoreCol; c++) if (header[c]) habits.push({ name: header[c], col: c, sheet });
+    const rows = [];
+    values.slice(1).forEach((cells, i) => {
+      if (cells[0]) rows.push({ label: cells[0], cells: cells.slice(), sheetRow: i + 2, from: parseDate(cells[1]), to: parseDate(cells[2]) });
+    });
+    return { sheet, habits, rows, noteCol };
+  }
+
+  function parseTable(values, col1) {
+    const start = values.findIndex((r) => r[0] === "#" && r[1] === col1);
+    if (start < 0) return [];
+    const out = [];
+    for (let i = start + 1; i < values.length; i++) {
+      if (!values[i] || !values[i].length) break;
+      if (values[i][1]) out.push(values[i]);
+    }
+    return out;
+  }
+
+  async function api(payload, target) {
+    const c = target || conn;
+    let res, out;
+    try {
+      res = await fetch(c.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...payload, key: c.key }) });
+    } catch (e) {
+      throw { code: navigator.onLine === false ? "offline" : "network" };
+    }
+    try { out = await res.json(); } catch (e) { throw { code: "network" }; }
+    if (!out.ok) throw { code: out.error, message: out.message };
+    return out;
+  }
+
+  function patchRaw(entry) {
+    const values = raw[RAW_NAME[entry.sheet]];
+    const row = values[entry.row - 1] || (values[entry.row - 1] = []);
+    while (row.length <= entry.col) row.push("");
+    row[entry.col] = entry.value;
+  }
+
+  function build() {
+    Object.values(outbox).forEach(patchRaw);
+    data = {
+      week: parseTracker(raw.hebdo, "Suivi hebdo", "Au"),
+      month: parseTracker(raw.mensuel, "Suivi mensuel"),
+      goals: parseTable(raw.objectifs, "Objectif"),
+      projects: parseTable(raw.objectifs, "Projet"),
+    };
+    if (!picked) { pickCurrent(); picked = true; }
+  }
+
+  const waiting = () => Object.keys(outbox).length;
+  const waitingText = () => waiting() + " coche" + (waiting() > 1 ? "s" : "") + " en attente de réseau";
+
+  async function load() {
+    if (loading || !conn) return;
+    loading = true;
+    $("refresh").disabled = true;
+    await flush();
+    if (!waiting()) setSync("Lecture de ton Sheet…");
+    try {
+      raw = (await api({ action: "read" })).data;
+      build();
+      store.set(DATA_KEY, raw);
+      lastRead = Date.now();
+      setSync(waiting() ? waitingText() : "À jour avec ton Sheet");
+      if (document.activeElement?.tagName !== "TEXTAREA") render();
+    } catch (e) {
+      if (e.code === "bad_key") showSetup(errorText(e));
+      else if (data) {
+        setSync(waiting() ? waitingText() : "Hors ligne, dernière version affichée");
+        if (e.code !== "offline" && e.code !== "network") toast(errorText(e));
+      } else {
+        setSync("Sheet non synchronisé");
+        main.innerHTML = '<section class="glass panel"><h2>Impossible de lire ton Sheet</h2><p class="muted" style="margin:0">' + esc(errorText(e)) + "</p></section>";
+      }
+    }
+    loading = false;
+    $("refresh").disabled = false;
+  }
+
+  function errorText(e) {
+    switch (e?.code) {
+      case "structure": return "La feuille « " + (e.sheet || e.message) + " » n'a plus son nom ou ses titres habituels. Remets-les pour que l'app la retrouve.";
+      case "bad_key": return "Ce lien ne contient pas la bonne clé. Recopie le lien en entier, avec la partie ?key=";
+      case "offline": return "Ton téléphone n'a pas de réseau. Réessaie une fois connecté.";
+      case "network": return "Impossible de joindre ton script Google. Vérifie ta connexion, puis que le déploiement donne bien accès à « Tout le monde ».";
+      case "refused": return e.message || "Le script Google a refusé cette modification.";
+      case "server": return "Le script Google a rencontré une erreur : " + (e.message || "raison inconnue") + ".";
+      default: return "La connexion à ton script Google a échoué. Réessaie avec le bouton ↻.";
+    }
+  }
+
+  /* ---------- Connexion ---------- */
+
+  function parseLink(text) {
+    try {
+      const u = new URL(text.trim());
+      const key = u.searchParams.get("key");
+      if (u.protocol !== "https:" || u.hostname !== "script.google.com" || !u.pathname.endsWith("/exec") || !key) return null;
+      u.search = "";
+      return { url: u.href, key };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function showSetup(message) {
+    data = null;
+    $("tabs").hidden = true;
+    $("refresh").hidden = true;
+    setSync("À connecter à ton Sheet");
+    const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    main.innerHTML = '<form id="setup" class="glass panel setup"><h2>Connecte ton Sheet</h2>' +
+      (installed ? "" : '<p class="muted small">Installe d\'abord l\'app sur ton écran d\'accueil, puis colle le lien depuis l\'app installée. Sur iPhone, la connexion faite dans Safari n\'est pas reprise par l\'app.</p>') +
+      '<label for="conn-link">Lien de ton script Google</label><input id="conn-link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="https://script.google.com/…/exec?key=…">' +
+      '<p id="setup-error" class="form-error small"' + (message ? "" : " hidden") + ">" + esc(message || "") + "</p>" +
+      '<button id="setup-go" class="primary" type="submit">Connecter</button></form>';
+  }
+
+  async function connect(text) {
+    const err = $("setup-error"), go = $("setup-go");
+    const fail = (msg) => { err.textContent = msg; err.hidden = false; go.disabled = false; go.textContent = "Connecter"; };
+    const c = parseLink(text);
+    if (!c) return fail("Ce lien n'est pas valide. Il doit commencer par https://script.google.com, finir par /exec et contenir ?key=");
+    err.hidden = true; go.disabled = true; go.textContent = "Connexion…";
+    try {
+      raw = (await api({ action: "read" }, c)).data;
+      conn = c;
+      store.set(CONN_KEY, conn);
+      build();
+      store.set(DATA_KEY, raw);
+      lastRead = Date.now();
+      $("tabs").hidden = false;
+      $("refresh").hidden = false;
+      setSync("À jour avec ton Sheet");
+      render();
+    } catch (e) {
+      data = null;
+      fail(errorText(e));
+    }
+  }
+
+  function pickCurrent() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const w = data.week.rows.findIndex((r) => r.to && today <= r.to);
+    weekIdx = w >= 0 ? w : Math.max(0, data.week.rows.length - 1);
+    const label = MONTHS[today.getMonth()] + " " + today.getFullYear();
+    const m = data.month.rows.findIndex((r) => norm(r.label) === norm(label));
+    monthIdx = m >= 0 ? m : 0;
+  }
+
+  /* ---------- Calculs ---------- */
+
+  const mark = (row, col) => {
+    const v = String(row.cells[col] ?? "").trim();
+    return v === YES || v === NO ? v : "";
+  };
+  function tally(rows, habits) {
+    let yes = 0, no = 0;
+    rows.forEach((r) => habits.forEach((h) => {
+      const v = mark(r, h.col);
+      if (v === YES) yes++; else if (v === NO) no++;
+    }));
+    return { yes, no, rate: yes + no ? yes / (yes + no) : null };
+  }
+  const filled = (t) => t.rows.filter((r) => t.habits.some((h) => mark(r, h.col))).length;
+  const level = (rate) => rate == null ? 0 : rate >= .75 ? 4 : rate >= .5 ? 3 : rate >= .25 ? 2 : 1;
+
+  function currentStreak(t, h) {
+    let n = 0, started = false;
+    for (let i = t.rows.length - 1; i >= 0; i--) {
+      const v = mark(t.rows[i], h.col);
+      if (!started && !v) continue;
+      started = true;
+      if (v !== YES) break;
+      n++;
+    }
+    return n;
+  }
+  const allHabits = () => [...data.week.habits.map((h) => ({ h, t: data.week })), ...data.month.habits.map((h) => ({ h, t: data.month }))];
+
+  /* ---------- Vues ---------- */
+
+  function ring(rate) {
+    const r = 37, len = 2 * Math.PI * r;
+    return '<div class="ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle class="track" cx="44" cy="44" r="' + r + '"></circle>' +
+      (rate ? '<circle class="value" cx="44" cy="44" r="' + r + '" stroke-dasharray="' + len + '" stroke-dashoffset="' + len * (1 - rate) + '"></circle>' : "") +
+      "</svg><b>" + (rate == null ? "—" : Math.round(rate * 100) + "%") + "</b></div>";
+  }
+
+  function trackerView(kind, t, idx, title, sub, nextLabel) {
+    const row = t.rows[idx];
+    if (!row) return '<section class="glass panel"><h2>Rien à remplir ici</h2><p class="muted" style="margin:0">Cette feuille n\'a aucune ligne de suivi.</p></section>';
+    const s = tally([row], t.habits);
+    const left = t.habits.length - s.yes - s.no;
+    const sentence = left === t.habits.length ? "Rien de coché pour l'instant." : left ? s.yes + " tenue" + (s.yes > 1 ? "s" : "") + ", " + s.no + " ratée" + (s.no > 1 ? "s" : "") + ". Il en reste " + left + " à cocher." : "Tout est coché : " + s.yes + " tenue" + (s.yes > 1 ? "s" : "") + " sur " + t.habits.length + ".";
+    const noteId = kind + "-note-" + row.sheetRow;
+    return '<section class="glass panel"><div class="period">' +
+      '<button class="icon-btn glass" type="button" data-nav="' + kind + '" data-step="-1" aria-label="Précédent"' + (idx === 0 ? " disabled" : "") + ">‹</button>" +
+      '<div class="period-title"><h2>' + esc(title) + '</h2><div class="muted small">' + esc(sub) + "</div></div>" +
+      '<button class="icon-btn glass" type="button" data-nav="' + kind + '" data-step="1" aria-label="' + esc(nextLabel) + '"' + (idx === t.rows.length - 1 ? " disabled" : "") + ">›</button></div></section>" +
+      '<section class="glass panel summary">' + ring(s.rate) + '<p><strong>Score</strong><br><span class="muted">' + esc(sentence) + "</span></p></section>" +
+      '<ul class="glass habits">' + t.habits.map((h) => {
+        const v = mark(row, h.col);
+        const attrs = 'data-kind="' + kind + '" data-row="' + idx + '" data-col="' + h.col + '"';
+        return '<li class="habit"><span class="name">' + esc(h.name) + '</span><span class="choice">' +
+          '<button class="mark yes" type="button" ' + attrs + ' data-val="' + YES + '" aria-pressed="' + (v === YES) + '" aria-label="Tenue : ' + esc(h.name) + '">✓</button>' +
+          '<button class="mark no" type="button" ' + attrs + ' data-val="' + NO + '" aria-pressed="' + (v === NO) + '" aria-label="Ratée : ' + esc(h.name) + '">✗</button></span></li>';
+      }).join("") + "</ul>" +
+      (t.noteCol >= 0 ? '<section class="glass panel"><label for="' + noteId + '">Notes</label><textarea id="' + noteId + '" data-note="' + kind + '" data-row="' + idx + '" placeholder="Ce qui a aidé, ce qui a coincé…">' + esc(row.cells[t.noteCol] || "") + "</textarea></section>" : "");
+  }
+
+  function weekView() {
+    const t = data.week, r = t.rows[weekIdx];
+    return trackerView("week", t, weekIdx, r ? "Semaine " + r.label.replace(/^S/, "") : "", r ? "Du " + fmtDay(r.from) + " au " + fmtDay(r.to) : "", "Semaine suivante");
+  }
+  function monthView() {
+    const t = data.month, r = t.rows[monthIdx];
+    return trackerView("month", t, monthIdx, r ? r.label : "", "À cocher à la fin du mois", "Mois suivant");
+  }
+
+  function statsView() {
+    const w = data.week, m = data.month;
+    const a = tally(w.rows, w.habits), b = tally(m.rows, m.habits);
+    const yes = a.yes + b.yes, no = a.no + b.no, rate = yes + no ? yes / (yes + no) : null;
+    const streaks = w.habits.map((h) => ({ h, n: currentStreak(w, h) })).sort((x, y) => y.n - x.n);
+    const best = streaks[0] && streaks[0].n ? streaks[0] : null;
+    const heat = (t, kind, label) => t.rows.map((r, i) => {
+      const s = tally([r], t.habits);
+      const now = i === (kind === "week" ? weekIdx : monthIdx);
+      return '<button class="cell' + (now ? " now" : "") + '" type="button" data-level="' + level(s.rate) + '" data-goto="' + kind + '" data-row="' + i + '" title="' + esc(label(r)) + " : " + pct(s.rate) + '" aria-label="' + esc(label(r)) + " : " + pct(s.rate) + '">' + (kind === "month" ? esc(r.label[0]) : "") + "</button>";
+    }).join("");
+    const lines = allHabits().map(({ h, t }) => ({ h, s: tally(t.rows, [h]) })).sort((x, y) => (y.s.rate ?? -1) - (x.s.rate ?? -1) || (y.s.yes + y.s.no) - (x.s.yes + x.s.no));
+    return '<section class="glass panel"><div class="hero"><div><div class="muted small">Taux de réussite global</div><div class="hero-num">' + pct(rate) + '</div></div></div>' +
+      '<div class="tiles"><div class="tile"><b>' + yes + '</b><span>tenues ✓</span></div><div class="tile"><b>' + no + '</b><span>ratées ✗</span></div><div class="tile"><b>' + filled(w) + '</b><span>semaine' + (filled(w) > 1 ? "s" : "") + " remplie" + (filled(w) > 1 ? "s" : "") + "</span></div></div>" +
+      '<p class="small" style="margin:14px 0 0">' + (best ? "Meilleure série en cours : <strong>" + best.n + " sem.</strong> sur « " + esc(best.h.name) + " »." : '<span class="muted">Aucune série en cours. Coche une habitude tenue pour en lancer une.</span>') + "</p></section>" +
+      '<section class="glass panel"><div class="heat-head"><h2>Ton année</h2><span class="scale" aria-hidden="true">0&nbsp;%<span class="cell" data-level="1"></span><span class="cell" data-level="2"></span><span class="cell" data-level="3"></span><span class="cell" data-level="4"></span>100&nbsp;%</span></div>' +
+      '<div class="heat">' + heat(w, "week", (r) => r.label + ", du " + fmtDay(r.from) + " au " + fmtDay(r.to)) + "</div>" +
+      '<div class="heat-head"><span class="muted small">Mois</span></div><div class="heat months">' + heat(m, "month", (r) => r.label) + "</div>" +
+      '<p class="muted small" style="margin:10px 0 0">Touche une case pour ouvrir cette période.</p></section>' +
+      '<section class="glass panel"><h2>Par habitude</h2><ul class="bars">' + lines.map(({ h, s }) => barItem(h.name, s)).join("") + "</ul></section>";
+  }
+
+  function barItem(name, s) {
+    const n = s.yes + s.no;
+    return '<li><div class="bar-label"><span>' + esc(name) + "</span><b>" + (n ? pct(s.rate) : '<span class="muted">pas encore cochée</span>') + "</b></div>" +
+      '<div class="bar"><i class="' + (s.yes ? "" : "empty") + '" style="width:' + (s.rate || 0) * 100 + '%"></i></div>' +
+      (n ? '<div class="muted small" style="margin-top:3px">' + s.yes + " sur " + n + "</div>" : "") + "</li>";
+  }
+
+  function goalsView() {
+    const every = allHabits();
+    const goals = data.goals.map((g) => {
+      const parts = String(g[2] || "").split("·").map((s) => s.trim()).filter(Boolean);
+      const seen = new Set();
+      let yes = 0, no = 0;
+      parts.forEach((p) => {
+        const q = norm(p);
+        const hit = every.find(({ h }) => norm(h.name).includes(q) || q.includes(norm(h.name)));
+        if (!hit || seen.has(hit.h)) return;
+        seen.add(hit.h);
+        const s = tally(hit.t.rows, [hit.h]);
+        yes += s.yes; no += s.no;
+      });
+      const rate = yes + no ? yes / (yes + no) : null;
+      const done = g[3] ? '<span class="status go">' + esc(g[3]) + "</span>" : "";
+      return '<article class="goal"><div class="project-head"><h3>' + esc(g[1]) + "</h3>" + done + '<strong style="flex:none">' + pct(rate) + "</strong></div>" +
+        '<div class="bar" style="margin-top:6px"><i class="' + (yes ? "" : "empty") + '" style="width:' + (rate || 0) * 100 + '%"></i></div>' +
+        '<div class="chips">' + parts.map((p) => '<span class="chip">' + esc(p) + "</span>").join("") + "</div></article>";
+    });
+    const projects = data.projects.map((p) => {
+      const st = norm(p[3] || "");
+      const cls = st === "en cours" ? "go" : st === "en pause" ? "wait" : "";
+      return '<article class="project"><div class="project-head"><h3>' + esc(p[1]) + '</h3><span class="status ' + cls + '">' + esc(p[3] || "Sans statut") + "</span></div>" +
+        (p[2] ? '<div class="small"><span class="muted">Prochaine étape :</span> ' + esc(p[2]) + "</div>" : "") +
+        (p[4] ? '<div class="small"><span class="muted">Dernière avancée :</span> ' + esc(p[4]) + "</div>" : "") +
+        (p[5] ? '<div class="small"><span class="muted">Notes :</span> ' + esc(p[5]) + "</div>" : "") + "</article>";
+    });
+    return '<section class="glass panel"><h2>Mes objectifs</h2><div class="stack">' + (goals.join("") || '<p class="muted" style="margin:0">Aucun objectif trouvé dans le Sheet.</p>') + "</div></section>" +
+      '<section class="glass panel"><h2>Mes projets</h2><div class="stack">' + (projects.join("") || '<p class="muted" style="margin:0">Aucun projet trouvé dans le Sheet.</p>') + "</div>" +
+      (raw.url ? '<p class="small" style="margin:16px 0 0"><a href="' + esc(raw.url) + '" target="_blank" rel="noopener">Modifier les objectifs et projets dans le Sheet</a></p>' : "") + "</section>" +
+      '<button id="disconnect" class="ghost" type="button" style="justify-self:center">Changer le lien du script Google</button>';
+  }
+
+  function render() {
+    TABS.forEach((name, i) => {
+      const b = document.querySelector('[data-tab="' + name + '"]');
+      if (name === tab) { b.setAttribute("aria-current", "page"); $("tabs").style.setProperty("--i", i); }
+      else b.removeAttribute("aria-current");
+    });
+    if (!data) return;
+    main.innerHTML = tab === "semaine" ? weekView() : tab === "mois" ? monthView() : tab === "stats" ? statsView() : goalsView();
+  }
+
+  /* ---------- Écriture dans le Sheet ---------- */
+
+  function setSync(text) { $("sync").textContent = text; }
+  let toastTimer;
+  function toast(text) {
+    const el = $("toast");
+    el.textContent = text; el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 7000);
+  }
+
+  // Chaque coche attend dans une file gardée sur le téléphone jusqu'à ce que le Sheet l'ait reçue.
+  function queueWrite(t, row, col) {
+    const entry = { sheet: t.sheet, row: row.sheetRow, col, value: String(row.cells[col] ?? "") };
+    outbox[entry.sheet + "!" + entry.row + "!" + entry.col] = entry;
+    patchRaw(entry);
+    store.set(OUTBOX_KEY, outbox);
+    store.set(DATA_KEY, raw);
+    setSync("Enregistrement…");
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, 450);
+  }
+
+  async function flush() {
+    clearTimeout(flushTimer);
+    if (flushing || !conn || !waiting()) return;
+    flushing = true;
+    let refused = false;
+    while (waiting()) {
+      const id = Object.keys(outbox)[0], entry = outbox[id];
+      try {
+        await api({ action: "write", sheet: entry.sheet, row: entry.row, col: entry.col, value: entry.value });
+        if (outbox[id]?.value === entry.value) delete outbox[id];
+      } catch (e) {
+        if (e.code !== "refused" && e.code !== "structure") {
+          flushing = false;
+          setSync(waitingText());
+          if (e.code !== "offline" && e.code !== "network") toast(errorText(e));
+          return;
+        }
+        delete outbox[id];
+        refused = true;
+        toast(errorText(e) + " L'app relit le Sheet pour afficher ce qui y est vraiment.");
+      }
+      store.set(OUTBOX_KEY, outbox);
+    }
+    flushing = false;
+    setSync("Enregistré dans ton Sheet");
+    if (refused) load();
+  }
+
+  document.addEventListener("click", (ev) => {
+    const el = ev.target.closest("button");
+    if (!el) return;
+    if (el.dataset.tab) {
+      tab = el.dataset.tab;
+      try { history.replaceState(null, "", "#" + tab); } catch (e) {}
+      render();
+      window.scrollTo(0, 0);
+    } else if (el.id === "refresh") {
+      load();
+    } else if (el.id === "disconnect") {
+      if (waiting() && !window.confirm(waitingText() + " seront perdues. Changer quand même ?")) return;
+      conn = null; raw = null; outbox = {}; picked = false;
+      [CONN_KEY, DATA_KEY, OUTBOX_KEY].forEach(store.del);
+      showSetup();
+    } else if (el.dataset.nav) {
+      const step = +el.dataset.step;
+      if (el.dataset.nav === "week") weekIdx = Math.min(data.week.rows.length - 1, Math.max(0, weekIdx + step));
+      else monthIdx = Math.min(data.month.rows.length - 1, Math.max(0, monthIdx + step));
+      render();
+    } else if (el.dataset.goto) {
+      if (el.dataset.goto === "week") { weekIdx = +el.dataset.row; tab = "semaine"; }
+      else { monthIdx = +el.dataset.row; tab = "mois"; }
+      render();
+      window.scrollTo(0, 0);
+    } else if (el.dataset.val) {
+      const t = el.dataset.kind === "week" ? data.week : data.month;
+      const row = t.rows[+el.dataset.row], col = +el.dataset.col, val = el.dataset.val;
+      row.cells[col] = mark(row, col) === val ? "" : val;
+      render();
+      main.querySelector('.mark[data-row="' + el.dataset.row + '"][data-col="' + col + '"][data-val="' + val + '"]')?.classList.add("pop");
+      queueWrite(t, row, col);
+    }
+  });
+
+  document.addEventListener("change", (ev) => {
+    const el = ev.target;
+    if (!el.dataset || !el.dataset.note) return;
+    const t = el.dataset.note === "week" ? data.week : data.month;
+    const row = t.rows[+el.dataset.row];
+    row.cells[t.noteCol] = el.value;
+    queueWrite(t, row, t.noteCol);
+  });
+
+  /* ---------- Démarrage ---------- */
+
+  document.addEventListener("submit", (ev) => {
+    if (ev.target.id !== "setup") return;
+    ev.preventDefault();
+    connect($("conn-link").value);
+  });
+  window.addEventListener("online", () => flush());
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !conn) return;
+    if (Date.now() - lastRead > 60000) load(); else flush();
+  });
+
+  render();
+  if (!conn) showSetup();
+  else {
+    if (raw) {
+      try { build(); render(); setSync("Dernière version enregistrée"); } catch (e) { data = null; }
+    }
+    load();
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
