@@ -1,0 +1,326 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Plan course//FR
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Plan course 10 km / 5 km
+BEGIN:VEVENT
+UID:plan-course-s1-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 1. 30 min EF + 4 lignes droites. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s1-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 1. 40 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s2-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 2. 35 min EF + 6 lignes droites. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s2-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 2. 45 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s3-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 3. Fartlek : 20 min EF + 8 x (1 min vite / 1 min trot) + 10 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s3-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 3. 50 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s4-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 4. 20 min EF + 3 x 6 min au seuil (5:20-5:25)\, récup 2 min + 10 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s4-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 4. 55 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s5-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 5. 20 min EF + 10 x 30 s vite / 30 s trot + 10 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s5-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:TEST 5 km
+DESCRIPTION:Semaine 5. TEST 5 km (15 min d'échauffement + 3 lignes droites avant). EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s6-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 6. Allégée : 30 min EF + 6 lignes droites. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s6-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 6. 45 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s7-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 7. 20 min + 6 x 400 m VMA\, récup 1 min 30 + 10 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s7-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 7. 60 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s8-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 8. 20 min + 5 x 1000 m à 5:05\, récup 2 min + 10 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s8-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 8. 65 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s9-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 9. 20 min + 8 x 400 m VMA\, récup 1 min 30. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s9-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 9. 70 min EF dont 10 dernières min à 5:15 (+ 2 x 6 min seuil au milieu). EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s10-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 10. 20 min + 3 x 2000 m à 5:00\, récup 2 min 30. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s10-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 10. 75 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s11-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 11. Allégée : 20 min + 10 x 30 s / 30 s. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s11-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 11. 50 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s12-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 12. 20 min + 6 x 800 m à 4:30\, récup 2 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s12-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:TEST 10 km
+DESCRIPTION:Semaine 12. TEST 10 km (15 min d'échauffement + 3 lignes droites avant). EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s13-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 13. 20 min + 5 x 1000 m à 4:35\, récup 2 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s13-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 13. 75 min EF (+ 2 x 6 min seuil au milieu). EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s14-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 14. 20 min + 10 x 400 m à 4:15\, récup 1 min 15. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s14-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 14. 80 min EF dont 3 x 10 min à 5:00. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s15-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 15. Allégée : 20 min + 6 x 300 m à 4:00\, récup 1 min 30. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s15-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 15. 55 min EF. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s16-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 16. 20 min + 4 x 1600 m à 4:50\, récup 2 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s16-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 16. 80 min EF\, 15 dernières min à 5:00. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s17-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 17. 20 min + 3 x 1600 m à 4:25\, récup 3 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s17-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 17. 20 min + 2 x 5 km à 5:00\, récup 3 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s18-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 18. 20 min + 3 x 1000 m à 4:55\, récup 2 min. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s18-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:OBJECTIF 10 km en 50:00
+DESCRIPTION:Semaine 18. OBJECTIF 10 km en 50:00 (5:00/km). EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s19-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 19. 20 min + 5 x 400 m à allure 5 km cible\, récup 1 min 30. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s19-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:OBJECTIF 5 km
+DESCRIPTION:Semaine 19. OBJECTIF 5 km (palier 23:00). EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s20-2@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Course - Fractionné
+DESCRIPTION:Semaine 20. 30 min EF tranquille. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-course-s20-6@plan-course
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Course - Sortie longue
+DESCRIPTION:Semaine 20. 40 min EF - bilan. EF = endurance facile sous 155 bpm. Le week-end : samedi ou dimanche.
+END:VEVENT
+END:VCALENDAR
